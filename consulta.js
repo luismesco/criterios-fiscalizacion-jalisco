@@ -74,20 +74,47 @@ for (const deck of document.querySelectorAll('.deck')) {
   showItem();
 }
 
+const argumentParts = [...paragraphView.querySelectorAll('.argument-part')];
+const argumentPrevious = paragraphView.querySelector('[data-argument-prev]');
+const argumentNext = paragraphView.querySelector('[data-argument-next]');
+const argumentPosition = paragraphView.querySelector('[data-argument-position]');
+let argumentIndex = 0;
+
+function showArgumentPart() {
+  for (const [index, part] of argumentParts.entries()) part.hidden = index !== argumentIndex;
+  argumentPosition.textContent = `${argumentIndex + 1} de ${argumentParts.length}`;
+  argumentPrevious.disabled = argumentIndex === 0;
+  argumentNext.disabled = argumentIndex === argumentParts.length - 1;
+  if (document.activeElement === argumentPrevious && argumentPrevious.disabled) argumentNext.focus();
+  if (document.activeElement === argumentNext && argumentNext.disabled) argumentPrevious.focus();
+}
+
+argumentPrevious.addEventListener('click', () => {
+  argumentIndex -= 1;
+  showArgumentPart();
+});
+argumentNext.addEventListener('click', () => {
+  argumentIndex += 1;
+  showArgumentPart();
+});
+
 document.querySelector('#copiar').addEventListener('click', async () => {
-  const paragraph = document.querySelector('#parrafo');
+  const argument = [...paragraphView.querySelectorAll('.argument-part p')]
+    .map(paragraph => paragraph.textContent.trim()).join('\n\n');
   const status = document.querySelector('#aviso-copia');
+  status.textContent = '';
   try {
-    await navigator.clipboard.writeText(paragraph.textContent.trim());
-    status.textContent = 'Párrafo copiado.';
+    await navigator.clipboard.writeText(argument);
+    status.textContent = 'Argumento copiado.';
   } catch {
-    const selection = window.getSelection();
-    const range = document.createRange();
-    range.selectNodeContents(paragraph);
-    selection.removeAllRanges();
-    selection.addRange(range);
-    status.textContent = 'Párrafo seleccionado para copiar.';
+    const dialog = document.querySelector('#seleccion-copia');
+    const text = dialog.querySelector('textarea');
+    text.value = argument;
+    dialog.showModal();
+    text.focus();
+    text.select();
   }
 });
 
+showArgumentPart();
 showView();
