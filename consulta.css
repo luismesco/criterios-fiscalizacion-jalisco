@@ -265,3 +265,6 @@ blockquote { margin-block: .35rem .55rem; }
 @media (max-width: 21rem) and (max-height: 38rem) {
   body:has(#resumen:not([hidden])) .hero { display: none; }
 }
+@media (max-height: 26rem) and (min-width: 36rem) {
+  #resumen .quick > div { padding-block: .28rem; }
+}
