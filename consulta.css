@@ -208,7 +208,7 @@ blockquote { margin-block: .35rem .55rem; }
 .section-navigation { display: flex; gap: .85rem; align-items: center; margin-bottom: .55rem; border-bottom: 1px solid var(--line); }
 .section-navigation a { display: inline-flex; align-items: center; min-height: 2.25rem; padding: .25rem 0; font-size: .8rem; font-weight: 700; text-decoration: none; border-bottom: 2px solid transparent; }
 .section-navigation a[aria-current="true"] { border-color: var(--wine); }
-#resumen .text-link { margin-right: .8rem; }
+.summary-links { display: flex; flex-wrap: wrap; column-gap: .8rem; }
 @media (max-height: 41rem) {
   .section-navigation { gap: .55rem; margin-bottom: .28rem; }
   .section-navigation a { min-height: 1.68rem; font-size: .74rem; }
@@ -255,5 +255,13 @@ blockquote { margin-block: .35rem .55rem; }
 }
 
 @media (max-height: 26rem) and (min-width: 36rem) {
-  #resumen .resources .text-link { min-height: 1.7rem; }
+  .summary-links .text-link { min-height: 1.7rem; }
+}
+
+@media (max-width: 26rem) {
+  .summary-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 .4rem; }
+  .summary-links .text-link { min-height: 2rem; margin: 0; }
+}
+@media (max-width: 21rem) and (max-height: 38rem) {
+  body:has(#resumen:not([hidden])) .hero { display: none; }
 }
