@@ -149,9 +149,22 @@ blockquote { margin-block: .35rem .55rem; }
 .argument-part .text-link { margin-right: .48rem; }
 #seleccion-copia, #cita-literal { width: min(34rem, calc(100% - 2rem)); border: 1px solid var(--line); border-top: 3px solid var(--wine); border-radius: .45rem; background: var(--white); color: var(--ink); }
 #seleccion-copia::backdrop, #cita-literal::backdrop { background: #27221f88; }
-#cita-literal h2 { color: var(--wine); font-size: clamp(1.05rem, 3.5vw, 1.4rem); line-height: 1.2; }
-#cita-literal blockquote { margin: .8rem 0; font-size: .94rem; }
-#cita-literal .case-actions { justify-content: space-between; }
+#cita-literal { width: min(44rem, calc(100% - 1.5rem)); max-height: min(43rem, calc(100dvh - 1.5rem)); padding: 0; overflow: hidden; }
+#cita-literal[open] { display: flex; flex-direction: column; }
+.citation-header, .citation-content { padding-inline: clamp(.8rem, 3vw, 1.5rem); }
+.citation-header { display: flex; justify-content: space-between; align-items: center; gap: .7rem; padding-block: .8rem; border-bottom: 1px solid var(--line); }
+.citation-header h2 { color: var(--wine); font-size: clamp(1.05rem, 3.5vw, 1.45rem); line-height: 1.2; }
+.citation-header button { padding-inline: .6rem; font-size: .8rem; }
+.citation-content { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-block: .8rem 1.1rem; }
+.citation-content:focus-visible { outline-offset: -4px; }
+.citation-section + .citation-section { margin-top: 1.1rem; padding-top: .9rem; border-top: 1px solid var(--line); }
+.citation-section h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem .8rem; margin: 0; color: var(--wine); font-size: .84rem; }
+.citation-section h3 a { white-space: nowrap; }
+.citation-section blockquote { margin: .5rem 0 0; padding-left: .8rem; font-size: .875rem; }
+.citation-section blockquote p + p, .citation-note { margin-top: .55rem; }
+.citation-section ul { margin: .55rem 0 0; padding-inline-start: 1.3rem; }
+.citation-section li + li { margin-top: .3rem; }
+.citation-note { font-size: .75rem; color: var(--muted); }
 #seleccion-copia textarea { width: 100%; height: min(18rem, 50dvh); margin-block: .45rem; resize: vertical; font: inherit; }
 #seleccion-copia button { padding-inline: .65rem; }
 @media (max-width: 52.99rem) {

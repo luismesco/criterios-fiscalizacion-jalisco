@@ -38,18 +38,15 @@ window.addEventListener('hashchange', showView);
 
 const quoteDialog = document.querySelector('#cita-literal');
 const quoteTitle = quoteDialog.querySelector('h2');
-const quoteText = quoteDialog.querySelector('blockquote');
-const quoteSource = quoteDialog.querySelector('a');
+const quoteText = quoteDialog.querySelector('.citation-content');
 
 for (const button of deckView.querySelectorAll('[data-quote]')) {
   button.addEventListener('click', () => {
     const card = button.closest('article');
-    const source = card.querySelector('.case-actions a');
     quoteTitle.textContent = card.querySelector('h2').textContent;
-    quoteText.textContent = card.querySelector('blockquote').textContent;
-    quoteSource.href = source.href;
-    quoteSource.textContent = source.textContent;
+    quoteText.replaceChildren(card.querySelector('.case-citation').content.cloneNode(true));
     quoteDialog.showModal();
+    quoteText.scrollTop = 0;
   });
 }
 
